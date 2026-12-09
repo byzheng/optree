@@ -180,6 +180,8 @@ v_enum <- function(choices) {
 #' @param min_len Minimum length required for the vector. Defaults to 1.
 #' @param finite If TRUE (default), rejects non-finite values (Inf, -Inf, NaN).
 #'   If FALSE, non-finite values are allowed.
+#' @param len Exact length required for the vector. Defaults to NULL (no exact length enforced).
+#' @param max_len Maximum length allowed for the vector. Defaults to NULL (no maximum length enforced).
 #'
 #' @return A validator function that takes a value `x` and raises an error if:
 #'   - `x` is not numeric
@@ -202,9 +204,15 @@ v_enum <- function(choices) {
 #' try(validator(c(1, NA, 3)))  # contains NA
 #' try(validator(c(1, Inf, 3)))  # contains non-finite value
 #' try(validator("not numeric"))  # not numeric
-v_numeric_vector <- function(min_len = 1, finite = TRUE) {
+v_numeric_vector <- function(min_len = 1, finite = TRUE, len = NULL, max_len = NULL) {
     if (!is.numeric(min_len) || length(min_len) != 1L || is.na(min_len) || !is.finite(min_len) || min_len < 0 || min_len %% 1 != 0) {
         stop("min_len must be a single non-negative whole number", call. = FALSE)
+    }
+    if (!is.null(len) && (!is.numeric(len) || length(len) != 1L || is.na(len) || !is.finite(len) || len < 0 || len %% 1 != 0)) {
+        stop("len must be a single non-negative whole number", call. = FALSE)
+    }
+    if (!is.null(max_len) && (!is.numeric(max_len) || length(max_len) != 1L || is.na(max_len) || !is.finite(max_len) || max_len < 0 || max_len %% 1 != 0)) {
+        stop("max_len must be a single non-negative whole number", call. = FALSE)
     }
 
     if (!is.logical(finite) || length(finite) != 1L || is.na(finite)) {
@@ -217,6 +225,12 @@ v_numeric_vector <- function(min_len = 1, finite = TRUE) {
         }
         if (length(x) < min_len) {
             stop(sprintf("length must be >= %d", min_len), call. = FALSE)
+        }
+        if (!is.null(len) && length(x) != len) {
+            stop(sprintf("length must be exactly %d", len), call. = FALSE)
+        }
+        if (!is.null(max_len) && length(x) > max_len) {
+            stop(sprintf("length must be <= %d", max_len), call. = FALSE)
         }
         if (anyNA(x)) {
             stop("must not contain NA", call. = FALSE)
@@ -234,10 +248,14 @@ v_numeric_vector <- function(min_len = 1, finite = TRUE) {
 #' for options requiring character sequences or lists of strings.
 #'
 #' @param min_len Minimum length required for the vector. Defaults to 1.
+#' @param len Exact length required for the vector. Defaults to NULL (no exact length requirement).
+#' @param max_len Maximum length allowed for the vector. Defaults to NULL (no maximum length requirement).
 #'
 #' @return A validator function that takes a value `x` and raises an error if:
 #'   - `x` is not character
 #'   - `x` has fewer than `min_len` elements
+#'   - `x` does not have exactly `len` elements (if `len` is specified)
+#'   - `x` has more than `max_len` elements (if `max_len` is specified)
 #'
 #' @export
 #'
@@ -256,17 +274,28 @@ v_numeric_vector <- function(min_len = 1, finite = TRUE) {
 #' # Create a validator allowing empty vectors
 #' validator_empty <- v_character_vector(min_len = 0)
 #' validator_empty(character(0))  # valid
-v_character_vector <- function(min_len = 1) {
+v_character_vector <- function(min_len = 1, len = NULL, max_len = NULL) {
     if (!is.numeric(min_len) || length(min_len) != 1L || is.na(min_len) || !is.finite(min_len) || min_len < 0 || min_len %% 1 != 0) {
         stop("min_len must be a single non-negative whole number", call. = FALSE)
     }
-
+    if (!is.null(len) && (!is.numeric(len) || length(len) != 1L || is.na(len) || !is.finite(len) || len < 0 || len %% 1 != 0)) {
+        stop("len must be a single non-negative whole number", call. = FALSE)
+    }
+    if (!is.null(max_len) && (!is.numeric(max_len) || length(max_len) != 1L || is.na(max_len) || !is.finite(max_len) || max_len < 0 || max_len %% 1 != 0)) {
+        stop("max_len must be a single non-negative whole number", call. = FALSE)
+    }
     function(x) {
         if (!is.character(x)) {
             stop("must be character", call. = FALSE)
         }
         if (length(x) < min_len) {
             stop(sprintf("length must be >= %d", min_len), call. = FALSE)
+        }
+        if (!is.null(len) && length(x) != len) {
+            stop(sprintf("length must be exactly %d", len), call. = FALSE)
+        }
+        if (!is.null(max_len) && length(x) > max_len) {
+            stop(sprintf("length must be <= %d", max_len), call. = FALSE)
         }
     }
 }

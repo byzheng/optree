@@ -4,16 +4,22 @@
 \alias{v_character_vector}
 \title{Validator for Character Vectors}
 \usage{
-v_character_vector(min_len = 1)
+v_character_vector(min_len = 1, len = NULL, max_len = NULL)
 }
 \arguments{
 \item{min_len}{Minimum length required for the vector. Defaults to 1.}
+
+\item{len}{Exact length required for the vector. Defaults to NULL (no exact length requirement).}
+
+\item{max_len}{Maximum length allowed for the vector. Defaults to NULL (no maximum length requirement).}
 }
 \value{
 A validator function that takes a value \code{x} and raises an error if:
 \itemize{
 \item \code{x} is not character
 \item \code{x} has fewer than \code{min_len} elements
+\item \code{x} does not have exactly \code{len} elements (if \code{len} is specified)
+\item \code{x} has more than \code{max_len} elements (if \code{max_len} is specified)
 }
 }
 \description{

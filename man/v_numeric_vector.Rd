@@ -4,13 +4,17 @@
 \alias{v_numeric_vector}
 \title{Validator for Numeric Vectors}
 \usage{
-v_numeric_vector(min_len = 1, finite = TRUE)
+v_numeric_vector(min_len = 1, finite = TRUE, len = NULL, max_len = NULL)
 }
 \arguments{
 \item{min_len}{Minimum length required for the vector. Defaults to 1.}
 
 \item{finite}{If TRUE (default), rejects non-finite values (Inf, -Inf, NaN).
 If FALSE, non-finite values are allowed.}
+
+\item{len}{Exact length required for the vector. Defaults to NULL (no exact length enforced).}
+
+\item{max_len}{Maximum length allowed for the vector. Defaults to NULL (no maximum length enforced).}
 }
 \value{
 A validator function that takes a value \code{x} and raises an error if:

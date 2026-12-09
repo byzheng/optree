@@ -462,6 +462,39 @@ test_that("v_numeric_vector enforces minimum length", {
     )
 })
 
+test_that("v_numeric_vector enforces exact length", {
+    validator <- v_numeric_vector(len = 3)
+    expect_silent(validator(c(1, 2, 3)))
+    expect_error(
+        validator(c(1, 2)),
+        "length must be exactly 3"
+    )
+    expect_error(
+        validator(c(1, 2, 3, 4)),
+        "length must be exactly 3"
+    )
+
+    empty_validator <- v_numeric_vector(min_len = 0, len = 0)
+    expect_silent(empty_validator(numeric(0)))
+})
+
+test_that("v_numeric_vector enforces maximum length", {
+    validator <- v_numeric_vector(max_len = 3)
+    expect_silent(validator(c(1, 2)))
+    expect_silent(validator(c(1, 2, 3)))
+    expect_error(
+        validator(c(1, 2, 3, 4)),
+        "length must be <= 3"
+    )
+
+    empty_validator <- v_numeric_vector(min_len = 0, max_len = 0)
+    expect_silent(empty_validator(numeric(0)))
+    expect_error(
+        empty_validator(1),
+        "length must be <= 0"
+    )
+})
+
 test_that("v_numeric_vector rejects non-numeric values", {
     validator <- v_numeric_vector()
     expect_error(
@@ -539,6 +572,41 @@ test_that("v_numeric_vector validates min_len and finite arguments", {
     expect_error(
         v_numeric_vector(finite = 1),
         "finite must be a single logical value"
+    )
+})
+
+test_that("v_numeric_vector validates len and max_len arguments", {
+    expect_error(
+        v_numeric_vector(len = -1),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_numeric_vector(len = 1.5),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_numeric_vector(len = c(1, 2)),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_numeric_vector(len = NA),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_numeric_vector(max_len = -1),
+        "max_len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_numeric_vector(max_len = 1.5),
+        "max_len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_numeric_vector(max_len = Inf),
+        "max_len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_numeric_vector(max_len = c(1, 2)),
+        "max_len must be a single non-negative whole number"
     )
 })
 
@@ -658,6 +726,39 @@ test_that("v_character_vector allows zero-length with min_len = 0", {
     expect_silent(validator(c("hello", "world")))
 })
 
+test_that("v_character_vector enforces exact length", {
+    validator <- v_character_vector(len = 3)
+    expect_silent(validator(c("a", "b", "c")))
+    expect_error(
+        validator(c("a", "b")),
+        "length must be exactly 3"
+    )
+    expect_error(
+        validator(c("a", "b", "c", "d")),
+        "length must be exactly 3"
+    )
+
+    empty_validator <- v_character_vector(min_len = 0, len = 0)
+    expect_silent(empty_validator(character(0)))
+})
+
+test_that("v_character_vector enforces maximum length", {
+    validator <- v_character_vector(max_len = 3)
+    expect_silent(validator(c("a", "b")))
+    expect_silent(validator(c("a", "b", "c")))
+    expect_error(
+        validator(c("a", "b", "c", "d")),
+        "length must be <= 3"
+    )
+
+    empty_validator <- v_character_vector(min_len = 0, max_len = 0)
+    expect_silent(empty_validator(character(0)))
+    expect_error(
+        empty_validator("a"),
+        "length must be <= 0"
+    )
+})
+
 test_that("v_character_vector allows empty strings in vectors", {
     validator <- v_character_vector(min_len = 1)
     expect_silent(validator(c("hello", "", "world")))
@@ -680,6 +781,41 @@ test_that("v_character_vector validates min_len argument", {
     expect_error(
         v_character_vector(min_len = NA),
         "min_len must be a single non-negative whole number"
+    )
+})
+
+test_that("v_character_vector validates len and max_len arguments", {
+    expect_error(
+        v_character_vector(len = -1),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_character_vector(len = 1.5),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_character_vector(len = c(1, 2)),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_character_vector(len = NA),
+        "len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_character_vector(max_len = -1),
+        "max_len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_character_vector(max_len = 1.5),
+        "max_len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_character_vector(max_len = Inf),
+        "max_len must be a single non-negative whole number"
+    )
+    expect_error(
+        v_character_vector(max_len = c(1, 2)),
+        "max_len must be a single non-negative whole number"
     )
 })
 

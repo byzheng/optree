@@ -70,7 +70,7 @@ for options requiring character sequences or lists of strings.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">v_character_vector</span><span class="op">(</span>min_len <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">v_character_vector</span><span class="op">(</span>min_len <span class="op">=</span> <span class="fl">1</span>, len <span class="op">=</span> <span class="cn">NULL</span>, max_len <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -80,11 +80,21 @@ for options requiring character sequences or lists of strings.</p>
 <dl><dt id="arg-min-len">min_len<a class="anchor" aria-label="anchor" href="#arg-min-len"></a></dt>
 <dd><p>Minimum length required for the vector. Defaults to 1.</p></dd>
 
+
+<dt id="arg-len">len<a class="anchor" aria-label="anchor" href="#arg-len"></a></dt>
+<dd><p>Exact length required for the vector. Defaults to NULL (no exact length requirement).</p></dd>
+
+
+<dt id="arg-max-len">max_len<a class="anchor" aria-label="anchor" href="#arg-max-len"></a></dt>
+<dd><p>Maximum length allowed for the vector. Defaults to NULL (no maximum length requirement).</p></dd>
+
 </dl></div>
     <div id="value">
     <h2>Value</h2>
     <p>A validator function that takes a value <code>x</code> and raises an error if:</p><ul><li><p><code>x</code> is not character</p></li>
 <li><p><code>x</code> has fewer than <code>min_len</code> elements</p></li>
+<li><p><code>x</code> does not have exactly <code>len</code> elements (if <code>len</code> is specified)</p></li>
+<li><p><code>x</code> has more than <code>max_len</code> elements (if <code>max_len</code> is specified)</p></li>
 </ul></div>
 
     <div id="ref-examples">

@@ -70,7 +70,7 @@ This is useful for options requiring numeric sequences or datasets.</p>
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">v_numeric_vector</span><span class="op">(</span>min_len <span class="op">=</span> <span class="fl">1</span>, finite <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">v_numeric_vector</span><span class="op">(</span>min_len <span class="op">=</span> <span class="fl">1</span>, finite <span class="op">=</span> <span class="cn">TRUE</span>, len <span class="op">=</span> <span class="cn">NULL</span>, max_len <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -84,6 +84,14 @@ This is useful for options requiring numeric sequences or datasets.</p>
 <dt id="arg-finite">finite<a class="anchor" aria-label="anchor" href="#arg-finite"></a></dt>
 <dd><p>If TRUE (default), rejects non-finite values (Inf, -Inf, NaN).
 If FALSE, non-finite values are allowed.</p></dd>
+
+
+<dt id="arg-len">len<a class="anchor" aria-label="anchor" href="#arg-len"></a></dt>
+<dd><p>Exact length required for the vector. Defaults to NULL (no exact length enforced).</p></dd>
+
+
+<dt id="arg-max-len">max_len<a class="anchor" aria-label="anchor" href="#arg-max-len"></a></dt>
+<dd><p>Maximum length allowed for the vector. Defaults to NULL (no maximum length enforced).</p></dd>
 
 </dl></div>
     <div id="value">
